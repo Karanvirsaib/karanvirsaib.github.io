@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karanvir Singh Saib — Data Analyst Portfolio</title>
+<meta name="description" content="Karanvir Singh Saib — Senior Business Analyst with a healthcare operations background, now building in SQL, Power BI, Tableau, and Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF0E9;
+    --paper-deep:#E2E5DA;
+    --ink:#16212B;
+    --ink-soft:#33424D;
+    --teal:#1F8A70;
+    --teal-deep:#145C49;
+    --amber:#D99A35;
+    --line:#C6CBBE;
+    --muted:#5B6B63;
+    --white:#FBFBF8;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+    --max:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{font-family:var(--font-display);margin:0;line-height:1.1;}
+  p{margin:0;}
+
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .nav__inner{
+    max-width:var(--max);margin:0 auto;padding:18px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav__logo{
+    font-family:var(--font-mono);color:var(--white);font-size:18px;font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .nav__logo span{color:var(--teal);}
+  .nav__links{display:flex;gap:32px;}
+  .nav__links a, .nav__links .nav__link{
+    color:rgba(251,251,248,0.72);font-family:var(--font-mono);font-size:12.5px;
+    letter-spacing:0.08em;text-transform:uppercase;transition:color .2s ease;
+    background:none;border:none;padding:0;cursor:pointer;appearance:none;
+  }
+  .nav__links a:hover, .nav__links .nav__link:hover{color:var(--white);}
+  .nav__toggle{
+    display:none;background:none;border:1px solid rgba(255,255,255,0.25);
+    border-radius:4px;color:var(--white);font-family:var(--font-mono);
+    font-size:12px;padding:7px 12px;cursor:pointer;
+  }
+
+  @media (max-width:860px){
+    .nav__links{
+      position:absolute;top:100%;left:0;right:0;background:var(--ink);
+      flex-direction:column;gap:0;max-height:0;overflow:hidden;
+      transition:max-height .25s ease;border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .nav__links.open{max-height:320px;}
+    .nav__links a, .nav__links .nav__link{display:block;width:100%;text-align:left;padding:16px 28px;border-top:1px solid rgba(255,255,255,0.06);}
+    .nav__toggle{display:inline-block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:76px 0 56px;}
+  .terminal{
+    border:1px solid var(--line);
+    background:var(--white);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,0.02);
+  }
+  .terminal__bar{
+    background:var(--paper-deep);
+    padding:9px 16px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--muted);
+    letter-spacing:0.06em;
+    border-bottom:1px solid var(--line);
+  }
+  .terminal__body{
+    padding:22px 24px 26px;
+    font-family:var(--font-mono);
+    font-size:14.5px;
+    min-height:168px;
+  }
+  .t-line{white-space:pre;color:var(--ink-soft);}
+  .t-line.comment{color:var(--muted);}
+  .cursor{
+    display:inline-block;width:8px;height:16px;background:var(--teal);
+    vertical-align:-2px;animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero__result{
+    margin-top:34px;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .hero__result.show{opacity:1;transform:translateY(0);}
+  .hero__name{
+    font-size:clamp(36px,5.6vw,58px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .hero__role{
+    margin-top:10px;
+    font-family:var(--font-mono);
+    font-size:15px;
+    color:var(--teal-deep);
+    letter-spacing:0.01em;
+  }
+  .hero__tagline{
+    margin-top:18px;
+    max-width:580px;
+    font-size:17px;
+    color:var(--ink-soft);
+  }
+  .hero__cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono);font-size:13px;letter-spacing:0.03em;
+    padding:13px 22px;border-radius:4px;cursor:pointer;border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+    appearance:none;-webkit-appearance:none;display:inline-block;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn--primary{background:var(--ink);color:var(--white);}
+  .btn--primary:hover{background:var(--teal-deep);}
+  .btn--ghost{border:1px solid var(--line);color:var(--ink);background:transparent;}
+  .btn--ghost:hover{border-color:var(--ink);}
+
+  /* ---------- KPI STRIP ---------- */
+  .kpi{background:var(--ink);}
+  .kpi__grid{
+    max-width:var(--max);margin:0 auto;padding:0 28px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .kpi__tile{
+    padding:30px 22px;border-left:1px solid rgba(255,255,255,0.1);
+  }
+  .kpi__tile:first-child{border-left:none;}
+  .kpi__number{
+    font-family:var(--font-mono);font-size:30px;font-weight:600;color:var(--white);
+  }
+  .kpi__label{
+    margin-top:8px;font-size:12px;color:rgba(251,251,248,0.62);
+    text-transform:uppercase;letter-spacing:0.06em;line-height:1.5;
+  }
+  @media (max-width:760px){
+    .kpi__grid{grid-template-columns:repeat(2,1fr);}
+    .kpi__tile:nth-child(3){border-left:none;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  .section{padding:88px 0;}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+  .section__eyebrow{
+    font-family:var(--font-mono);font-size:12px;color:var(--teal-deep);
+    text-transform:uppercase;letter-spacing:0.1em;
+  }
+  .section__title{
+    margin-top:10px;font-size:clamp(26px,3.4vw,34px);
+  }
+  .section__intro{margin-top:16px;max-width:620px;color:var(--ink-soft);font-size:16px;}
+
+  /* ---------- ABOUT ---------- */
+  .about__grid{
+    margin-top:44px;display:grid;grid-template-columns:1.4fr 1fr;gap:56px;
+  }
+  .about__text p + p{margin-top:16px;}
+  .about__text{font-size:16px;color:var(--ink-soft);}
+  .facts{border-top:1px solid var(--line);}
+  .fact{
+    display:flex;justify-content:space-between;gap:16px;
+    padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .fact__label{
+    font-family:var(--font-mono);font-size:12px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:0.06em;padding-top:2px;
+  }
+  .fact__value{font-size:14.5px;text-align:right;max-width:230px;}
+  @media (max-width:780px){.about__grid{grid-template-columns:1fr;gap:32px;}.fact__value{text-align:left;max-width:none;}.fact{flex-direction:column;gap:4px;}}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{margin-top:48px;border-left:1px solid var(--line);padding-left:0;}
+  .timeline__item{
+    position:relative;padding:0 0 40px 32px;
+  }
+  .timeline__item:last-child{padding-bottom:0;}
+  .timeline__marker{
+    position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;
+    background:var(--teal);border:2px solid var(--paper);
+  }
+  .timeline__period{
+    font-family:var(--font-mono);font-size:12px;color:var(--teal-deep);
+    text-transform:uppercase;letter-spacing:0.06em;
+  }
+  .timeline__role{font-size:19px;font-weight:600;margin-top:6px;font-family:var(--font-display);}
+  .timeline__org{font-size:14.5px;color:var(--muted);margin-top:2px;}
+  .timeline__desc{margin-top:12px;color:var(--ink-soft);font-size:15px;max-width:600px;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:36px 56px;}
+  .skill-group__title{
+    font-family:var(--font-mono);font-size:12.5px;text-transform:uppercase;
+    letter-spacing:0.07em;color:var(--muted);margin-bottom:14px;
+  }
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .pill{
+    font-family:var(--font-mono);font-size:13px;padding:8px 14px;border-radius:3px;
+    border:1px solid var(--line);background:var(--white);transition:all .15s ease;
+  }
+  .pill:hover{border-color:var(--teal);color:var(--teal-deep);}
+  @media (max-width:780px){.skill-groups{grid-template-columns:1fr;}}
+
+  /* ---------- PROJECTS ---------- */
+  .projects__sub{margin-top:48px;}
+  .projects__sub + .projects__sub{margin-top:56px;}
+  .projects__subhead{
+    font-family:var(--font-mono);font-size:13px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:0.07em;padding-bottom:10px;
+    border-bottom:1px solid var(--line);margin-bottom:26px;
+  }
+  .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .project-card{
+    background:var(--white);border:1px solid var(--line);border-radius:6px;
+    padding:26px;transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .project-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(22,33,43,0.08);}
+  .project-card__tag{
+    font-family:var(--font-mono);font-size:11px;color:var(--teal-deep);
+    text-transform:uppercase;letter-spacing:0.06em;
+  }
+  .project-card__title{font-size:19px;margin-top:10px;}
+  .project-card__desc{margin-top:10px;font-size:14.5px;color:var(--ink-soft);}
+  .project-card__insight{
+    margin-top:14px;font-size:13.5px;background:rgba(217,154,53,0.12);
+    border-left:2px solid var(--amber);padding:10px 12px;color:var(--ink-soft);
+  }
+  .tech-tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
+  .tech-tag{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--muted);
+    border:1px solid var(--line);padding:4px 9px;border-radius:3px;
+  }
+  @media (max-width:780px){.project-grid{grid-template-columns:1fr;}}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ink);color:var(--white);}
+  .contact__title{font-size:clamp(26px,4vw,36px);max-width:540px;}
+  .contact__lead{margin-top:16px;color:rgba(251,251,248,0.72);max-width:520px;font-size:16px;}
+  .contact__list{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 40px;border-top:1px solid rgba(255,255,255,0.1);padding-top:28px;}
+  .contact__item{display:flex;flex-direction:column;gap:6px;}
+  .contact__label{font-family:var(--font-mono);font-size:11.5px;color:rgba(251,251,248,0.5);text-transform:uppercase;letter-spacing:0.07em;}
+  .contact__value{font-size:15.5px;}
+  .contact__value a:hover{color:var(--teal);}
+  @media (max-width:760px){.contact__list{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.contact__list{grid-template-columns:1fr;}}
+
+  footer{padding:26px 0;background:var(--ink);border-top:1px solid rgba(255,255,255,0.08);}
+  .footer__inner{display:flex;justify-content:space-between;color:rgba(251,251,248,0.45);font-family:var(--font-mono);font-size:12px;flex-wrap:wrap;gap:10px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <div class="nav__logo">KV<span>.</span></div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false">MENU</button>
+    <ul class="nav__links" id="navLinks">
+      <li><button type="button" class="nav__link" data-scroll-target="about">About</button></li>
+      <li><button type="button" class="nav__link" data-scroll-target="experience">Experience</button></li>
+      <li><button type="button" class="nav__link" data-scroll-target="skills">Skills</button></li>
+      <li><button type="button" class="nav__link" data-scroll-target="projects">Projects</button></li>
+      <li><button type="button" class="nav__link" data-scroll-target="contact">Contact</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="terminal__bar">analyst_profile.sql</div>
+      <div class="terminal__body" id="terminalBody"></div>
+    </div>
+
+    <div class="hero__result" id="heroResult">
+      <h1 class="hero__name">Karanvir Singh Saib</h1>
+      <p class="hero__role">Senior Business Analyst — currently building toward Data Analyst roles</p>
+      <p class="hero__tagline">Four years inside the operations of pharmacy benefits management, now turned toward SQL, Power BI, Tableau, and Python. I read healthcare workflows the way most analysts read tables — and I'm applying that same read to telecom, insurance, and IT service operations data.</p>
+      <div class="hero__cta">
+        <button type="button" class="btn btn--primary" data-scroll-target="projects">View Projects</button>
+        <button type="button" class="btn btn--ghost" data-scroll-target="contact">Get in Touch</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="kpi">
+  <div class="kpi__grid">
+    <div class="kpi__tile">
+      <div class="kpi__number">4+</div>
+      <div class="kpi__label">Years in healthcare operations &amp; analytics</div>
+    </div>
+    <div class="kpi__tile">
+      <div class="kpi__number">55.5K</div>
+      <div class="kpi__label">Patient records analyzed in dashboard project</div>
+    </div>
+    <div class="kpi__tile">
+      <div class="kpi__number">05</div>
+      <div class="kpi__label">Core tools — SQL, Python, Power BI, Tableau, Excel</div>
+    </div>
+    <div class="kpi__tile">
+      <div class="kpi__number">01</div>
+      <div class="kpi__label">Career pivot, currently in progress</div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <section class="section" id="about">
+    <div class="wrap reveal">
+      <p class="section__eyebrow">About</p>
+      <h2 class="section__title">From PBM operations to data analysis</h2>
+      <div class="about__grid">
+        <div class="about__text">
+          <p>I spent four years inside RxAdvance PBM India, where I worked through prior authorization reviews, claims workflows, and the daily friction of pharmacy benefits operations — eventually training new hires and taking on acting-lead responsibilities. That work taught me where operational data actually breaks down, long before I had the tools to analyze it formally.</p>
+          <p>Over the past several months I've been building those tools deliberately: SQL for querying and joining real datasets, Power BI and Tableau for dashboards people can act on, and Python for the modeling work spreadsheets can't handle. My healthcare domain knowledge isn't a side note — it's the lens I bring to operations data in any industry, including the telecom and IT service environments I'm focused on now.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><span class="fact__label">Based in</span><span class="fact__value">Noida, Uttar Pradesh, India</span></div>
+          <div class="fact"><span class="fact__label">Background</span><span class="fact__value">Healthcare Ops &amp; PBM</span></div>
+          <div class="fact"><span class="fact__label">Tooling</span><span class="fact__value">SQL · Power BI · Tableau · Python · Excel</span></div>
+          <div class="fact"><span class="fact__label">Currently</span><span class="fact__value">Open to Data Analyst roles</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" style="background:var(--paper-deep);">
+    <div class="wrap reveal">
+      <p class="section__eyebrow">Experience</p>
+      <h2 class="section__title">Where the operational fluency comes from</h2>
+      <div class="timeline">
+        <div class="timeline__item">
+          <span class="timeline__marker"></span>
+          <div class="timeline__period">Most recent</div>
+          <div class="timeline__role">Senior Business Analyst</div>
+          <div class="timeline__org">RxAdvance PBM India Pvt. Ltd.</div>
+          <p class="timeline__desc">Promoted from Business Analyst Associate. Worked across pharmacy benefits operations — analyzing claims and prior authorization data, building reporting in Excel and Power BI, and supporting process decisions with operational data rather than gut calls.</p>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__marker"></span>
+          <div class="timeline__period">Earlier at RxAdvance</div>
+          <div class="timeline__role">Business Analyst Associate</div>
+          <div class="timeline__org">RxAdvance PBM India Pvt. Ltd.</div>
+          <p class="timeline__desc">Started here, learning the mechanics of PBM operations from the ground up before moving into report-building and analysis work that eventually became the bulk of the senior role.</p>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__marker"></span>
+          <div class="timeline__period">Prior experience</div>
+          <div class="timeline__role">Healthcare BPO Operations</div>
+          <div class="timeline__org">Teleperformance &amp; Alorica</div>
+          <p class="timeline__desc">Frontline and acting-lead work in healthcare process operations, including training new hires. The grounding for everything that came after — understanding a workflow well enough to spot where it's losing time or accuracy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap reveal">
+      <p class="section__eyebrow">Skills</p>
+      <h2 class="section__title">What I actually use, day to day</h2>
+      <div class="skill-groups">
+        <div>
+          <div class="skill-group__title">Query &amp; Programming</div>
+          <div class="pill-row">
+            <span class="pill">SQL — CTEs</span>
+            <span class="pill">SQL — Joins</span>
+            <span class="pill">SQL — Aggregations</span>
+            <span class="pill">Python</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group__title">Visualization &amp; BI</div>
+          <div class="pill-row">
+            <span class="pill">Power BI</span>
+            <span class="pill">Tableau</span>
+            <span class="pill">Dashboard design</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group__title">Spreadsheet Modeling</div>
+          <div class="pill-row">
+            <span class="pill">Excel — Power Query</span>
+            <span class="pill">Excel — PivotTables</span>
+            <span class="pill">Excel — DAX</span>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group__title">Domain Expertise</div>
+          <div class="pill-row">
+            <span class="pill">Healthcare Operations</span>
+            <span class="pill">Pharmacy Benefits Mgmt.</span>
+            <span class="pill">Prior Authorization Workflows</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" style="background:var(--paper-deep);">
+    <div class="wrap reveal">
+      <p class="section__eyebrow">Projects</p>
+      <h2 class="section__title">Work I've built to prove the pivot</h2>
+      <p class="section__intro">Two kinds of work live here: analysis projects where the deliverable is a finding, and product concepts where the deliverable is a system someone could actually build.</p>
+
+      <div class="projects__sub">
+        <div class="projects__subhead">Data &amp; Analytics</div>
+        <div class="project-grid">
+          <div class="project-card">
+            <div class="project-card__tag">Predictive Modeling</div>
+            <h3 class="project-card__title">Geldium Financial Services — Credit Risk &amp; Delinquency Prediction</h3>
+            <p class="project-card__desc">An end-to-end case study for a fictional lender: exploratory data analysis, baseline modeling, and a comparison against XGBoost, followed by a written business summary and a 7-slide executive deck built for a non-technical audience.</p>
+            <div class="project-card__insight">Honest finding: baseline models performed close to random chance. XGBoost was the recommendation, with that gap explained plainly in the business summary rather than smoothed over.</div>
+            <div class="tech-tags">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">XGBoost</span>
+              <span class="tech-tag">EDA</span>
+              <span class="tech-tag">PowerPoint</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card__tag">Dashboard</div>
+            <h3 class="project-card__title">Healthcare Patient Analytics Dashboard</h3>
+            <p class="project-card__desc">An interactive dashboard built over a 55,500-record patient dataset, surfacing operational and clinical patterns that would otherwise sit unread in raw tables — the same instinct from PBM work, pointed at a bigger dataset.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Power BI</span>
+              <span class="tech-tag">SQL</span>
+              <span class="tech-tag">Excel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects__sub">
+        <div class="projects__subhead">Product &amp; Systems Thinking</div>
+        <div class="project-grid">
+          <div class="project-card">
+            <div class="project-card__tag">Startup Concept</div>
+            <h3 class="project-card__title">Medicine Comparison App (India)</h3>
+            <p class="project-card__desc">MVP wireframes for a consumer app addressing a real gap in the Indian pharmacy market: price comparison across sellers, live availability tracking, prescription integration, and authenticity verification to push back against counterfeit medicine.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Product Design</span>
+              <span class="tech-tag">Wireframing</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card__tag">System Design</div>
+            <h3 class="project-card__title">FreightGuard — Logistics Reliability Platform</h3>
+            <p class="project-card__desc">A web app concept tackling vendor reliability for small-scale Indian manufacturers, designed against the existing landscape of platforms like Shiprocket, Delhivery, Vahak, and BlackBuck rather than in isolation.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">System Design</span>
+              <span class="tech-tag">Market Research</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-card__tag">System Design</div>
+            <h3 class="project-card__title">Caller ID &amp; Spam Detection App</h3>
+            <p class="project-card__desc">Started as a React prototype, became a PWA, then an enterprise-grade architecture for the Indian market — including a spam-scoring approach, a monetization model, and DPDP Act compliance built in rather than bolted on.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">PWA</span>
+              <span class="tech-tag">System Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <h2 class="contact__title">Open to Data Analyst roles in health-tech, insurance, and telecom operations.</h2>
+    <p class="contact__lead">If you're hiring for a role where operational context actually matters as much as the SQL, I'd like to talk.</p>
+    <div class="contact__list">
+      <div class="contact__item">
+        <span class="contact__label">Email</span>
+        <span class="contact__value"><a href="mailto:karanvirsaib@gmail.com">karanvirsaib@gmail.com</a></span>
+      </div>
+      <div class="contact__item">
+        <span class="contact__label">LinkedIn</span>
+        <span class="contact__value"><a href="https://www.linkedin.com/in/karanvir-singh-saib-06384b136/" target="_blank" rel="noopener">linkedin.com/in/karanvir-singh-saib</a></span>
+      </div>
+      <div class="contact__item">
+        <span class="contact__label">Location</span>
+        <span class="contact__value">Noida, Uttar Pradesh, India</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer__inner">
+    <span>© 2026 Karanvir Singh Saib</span>
+    <span>Built with SQL on the brain</span>
+  </div>
+</footer>
+
+<script>
+  // Internal navigation — these are real <button> elements (not links),
+  // so there is no href for the browser (or any embedding host) to navigate
+  // to. The only thing a click does is scroll to the matching section.
+  function reduceMotionPref(){
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  document.querySelectorAll('[data-scroll-target]').forEach(el => {
+    el.addEventListener('click', () => {
+      const targetEl = document.getElementById(el.getAttribute('data-scroll-target'));
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: reduceMotionPref() ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('.nav__link').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Terminal typewriter
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lines = [
+    { text: "SELECT analyst", cls: "" },
+    { text: "FROM   professionals", cls: "" },
+    { text: "WHERE  data_driven = TRUE", cls: "" },
+    { text: "AND    business_focused = TRUE", cls: "" },
+    { text: "AND    continuously_learning = TRUE;", cls: "" },
+    { text: "-- Result: Karanvir Singh Saib", cls: "comment" }
+  ];
+  const body = document.getElementById('terminalBody');
+  const heroResult = document.getElementById('heroResult');
+
+  function revealHero(){ heroResult.classList.add('show'); }
+
+  if(reduceMotion){
+    body.innerHTML = lines.map(l => `<div class="t-line ${l.cls}">${l.text}</div>`).join('');
+    revealHero();
+  } else {
+    let lineIndex = 0, charIndex = 0;
+    const lineEls = [];
+
+    function typeNext(){
+      if(lineIndex >= lines.length){
+        revealHero();
+        return;
+      }
+      if(charIndex === 0){
+        const div = document.createElement('div');
+        div.className = 't-line ' + lines[lineIndex].cls;
+        body.appendChild(div);
+        lineEls.push(div);
+      }
+      const current = lines[lineIndex];
+      const el = lineEls[lineIndex];
+      if(charIndex <= current.text.length){
+        el.textContent = current.text.slice(0, charIndex);
+        if(charIndex === current.text.length){
+          el.innerHTML += '<span class="cursor"></span>';
+          setTimeout(() => { el.querySelector('.cursor')?.remove(); lineIndex++; charIndex = 0; typeNext(); }, 120);
+        } else {
+          charIndex++;
+          setTimeout(typeNext, 16 + Math.random() * 18);
+        }
+      }
+    }
+    typeNext();
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
