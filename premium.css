@@ -1,0 +1,11 @@
+:root{--bg:#0c0d0c;--ink:#f4f0e7;--muted:#a59f92;--line:#34342f;--accent:#d8b46a;--hot:#b95d4f;--panel:#141512}
+body.light{--bg:#ede8dd;--ink:#171713;--muted:#6d685e;--line:#c7bead;--panel:#ded6c7}
+.p1{background:#163f36;color:#f6f1e7}.p2{background:#d7cfbf;color:#171713}.p3{background:#67323a;color:#f6f1e7}
+.p1 .summary,.p3 .summary{color:rgba(246,241,231,.76)}
+.p1 .project-index,.p3 .project-index{color:#d8b46a}
+.dashboard-demo{box-shadow:28px 38px 80px rgba(3,16,13,.42)}
+.chart i{background:linear-gradient(#e3c37c,#7d925f)}.chart i:hover{background:#c46c59}
+.memory-demo{background:#101713}.node{background:#101713;border-color:#736e63}.node:hover,.node.active{background:#d8b46a;color:#171713;box-shadow:0 0 40px rgba(216,180,106,.28)}
+.lab-grid button:hover{background:#d8b46a;color:#171713}
+.contact-actions a:first-child{background:#d8b46a;border-color:#d8b46a}
+.theme{box-shadow:0 8px 28px rgba(0,0,0,.22)}
