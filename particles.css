@@ -1,0 +1,11 @@
+/* Particle navigation and pointer trail use the portfolio's existing palette. */
+.pointer-trail,.particle-transition,.particle-transition canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.pointer-trail{z-index:98}
+.particle-transition{z-index:39;background:var(--bg);overflow:hidden}
+.particle-transition .particle-snapshot{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle-snapshot main{position:absolute!important;margin:0!important;pointer-events:none!important}
+.particle-snapshot *{animation:none!important;transition:none!important}
+.particle-snapshot .motion-reveal{opacity:1!important;translate:none!important}
+.particle-transition canvas{position:absolute}
+html.particle-navigating .pointer-trail{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.pointer-trail,.particle-transition{display:none!important}}
