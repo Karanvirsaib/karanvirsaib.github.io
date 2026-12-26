@@ -1,0 +1,14 @@
+/* Adaptive cursor colors with a contrasting edge on mixed surfaces. */
+html.motion-pointer .cursor{background:var(--cursor-ink,#fff);box-shadow:0 0 0 1px var(--cursor-edge,#101010)}
+html.motion-pointer .cursor-ring::after{border-color:var(--cursor-ink,#fff);box-shadow:0 0 0 1px var(--cursor-edge,#101010),inset 0 0 0 1px var(--cursor-edge,#101010);opacity:1}
+html.motion-pointer .cursor-label{color:var(--cursor-ink,#fff);background:var(--cursor-edge,#101010);border:1px solid var(--cursor-ink,#fff);border-radius:20px;padding:3px 6px}
+
+/* Cursor contrast and scroll-linked particle effects. */
+.scroll-particles{position:fixed;inset:0;width:100%;height:100%;z-index:38;pointer-events:none}
+.scroll-dissolve-active .motion-reveal{opacity:1!important;translate:none!important}
+.particle-snapshot .scroll-particle-target{filter:none!important}
+html.particle-navigating .scroll-particles{visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ .scroll-particles{display:none!important}
+ .scroll-particle-target{filter:none!important}
+}
