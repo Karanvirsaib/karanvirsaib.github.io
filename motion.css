@@ -1,0 +1,41 @@
+/* Motion layer. The portfolio palette stays in styles.css and premium.css. */
+.cursor,.cursor-label,.cursor-ring{display:none}
+html.motion-pointer .cursor,html.motion-pointer .cursor-label,html.motion-pointer .cursor-ring{display:block;position:fixed;left:0;top:0;pointer-events:none;opacity:0;will-change:transform;transition:opacity .18s}
+html.motion-pointer .cursor{width:7px;height:7px;z-index:102;background:var(--accent);mix-blend-mode:normal}
+html.motion-pointer .cursor-ring{width:36px;height:36px;z-index:100}
+.cursor-ring::after{content:"";display:block;width:100%;height:100%;border:1px solid var(--accent);border-radius:50%;opacity:.7;transform:scale(1);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.cursor-ring.is-active::after{transform:scale(1.65);opacity:1}
+html.motion-pointer .cursor-label{z-index:101;color:var(--accent);font:9px DM Mono,monospace;letter-spacing:.12em;white-space:nowrap}
+html.motion-pointer.pointer-visible .cursor,html.motion-pointer.pointer-visible .cursor-ring{opacity:1}
+html.motion-pointer.pointer-visible .cursor-label.show{opacity:1}
+html.motion-pointer *{cursor:none!important}
+html.motion-pointer dialog[open],html.motion-pointer dialog[open] *{cursor:auto!important}
+html.motion-pointer dialog[open] a,html.motion-pointer dialog[open] button{cursor:pointer!important}
+html:has(dialog[open]) .cursor,html:has(dialog[open]) .cursor-ring,html:has(dialog[open]) .cursor-label{opacity:0!important}
+html:not(.motion-pointer) body{cursor:auto}
+html:not(.motion-pointer) a,html:not(.motion-pointer) button,html:not(.motion-pointer) [role=button]{cursor:pointer!important}
+.motion-ready .roles{translate:var(--hero-x,0px) var(--hero-y,0px)}
+.motion-ready .role{animation:role-enter .85s cubic-bezier(.2,.75,.2,1) both}
+.motion-ready .role:nth-child(2){animation-delay:.12s}
+.motion-ready .role:nth-child(3){animation-delay:.24s}
+@keyframes role-enter{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+.motion-ready .demo{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,-5deg));transition:transform .35s cubic-bezier(.2,.75,.2,1),opacity .75s,translate .85s}
+.motion-ready .project:hover .demo{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.motion-ready .motion-reveal{opacity:0;translate:0 26px;transition:opacity .75s ease,translate .85s cubic-bezier(.2,.75,.2,1),transform .35s cubic-bezier(.2,.75,.2,1)}
+.motion-ready .motion-reveal.is-visible{opacity:1;translate:0 0}
+.motion-ready .lab-grid .motion-reveal{transition-delay:var(--reveal-delay,0ms)}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .motion-ready .role,.motion-ready .motion-reveal{animation:none!important;opacity:1!important;translate:none!important;transition:none!important}
+ .motion-ready .roles{translate:none!important}
+ .motion-ready .demo{transform:none!important;transition:none!important}
+}
+
+.motion-ready .motion-reveal:focus-within{opacity:1;translate:0 0}
+
+/* Keep controls and type legible within the existing palette. */
+.mark{color:var(--ink);text-decoration:none}
+.roles .role{line-height:.9}
+.case-button{color:inherit}
+#modal-tags{display:flex;flex-wrap:wrap;gap:8px}
+#modal-tags span{border:1px solid var(--line);border-radius:30px;padding:6px 10px;font:9px DM Mono,monospace;letter-spacing:.08em}
