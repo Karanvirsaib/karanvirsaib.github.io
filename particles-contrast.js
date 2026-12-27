@@ -85,9 +85,17 @@
   if(!active)return;
   const a=active;active=null;cancelAnimationFrame(a.frame);
   if(!a.jumped){jump(a.top);if(a.push)history.pushState(null,'',a.hash)}
-  a.overlay.remove();root.classList.remove('particle-navigating');
+  a.renderer?.dispose();a.overlay.remove();root.classList.remove('particle-navigating');
   if(a.focus){a.target.setAttribute('tabindex','-1');a.target.focus({preventScroll:true})}
   if(pending){const p=pending;pending=null;navigate(p.hash,p.push,p.focus)}
+ }
+ function surface(){
+  const r=main.getBoundingClientRect(),el=document.elementFromPoint(Math.min(innerWidth-2,Math.max(2,r.left+r.width*.85)),innerHeight*.5);
+  for(let n=el;n;n=n.parentElement){
+   const c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);
+   if(m&&m.length>=3&&(m.length<4||Number(m[3])>.8))return m.slice(0,3).map(Number);
+  }
+  return [20,22,21];
  }
  function navigate(hash,push,focus){
   const target=sectionFor(hash);if(!target)return;
@@ -99,27 +107,19 @@
   }
   let overlay;
   try{
-   const origin=scrollY,source=samplePage();
+   const origin=scrollY,source=samplePage(),sourceBg=surface();
    jump(top);showViewport();
-   const destination=samplePage();
+   const destination=samplePage(),targetBg=surface();
    jump(origin);
-   const direction=top>=origin?1:-1;
-   const particles=[];
-   if(!source.length||!destination.length)throw new Error('No visible particles');
-   const count=Math.min(innerWidth<700?3600:8500,Math.max(source.length,destination.length));
-   for(let i=0;i<count;i++){
-    const a=source[Math.min(source.length-1,Math.floor(i*source.length/count))];
-    const b=destination[Math.min(destination.length-1,Math.floor(i*destination.length/count))];
-    const delay=Math.random()*.16,drift=(Math.random()-.5)*75;
-    particles.push({a,b,delay,drift,arc:direction*(35+Math.random()*Math.min(innerHeight*.3,210)),size:1.15+Math.random()*1.65});
-   }
+   if(!source.length||!destination.length||!window.portfolioParticleTunnel)throw new Error('Particle tunnel unavailable');
    overlay=document.createElement('div');overlay.className='particle-transition';overlay.setAttribute('aria-hidden','true');overlay.inert=true;
    const holder=document.createElement('div');holder.className='particle-snapshot';snapshot(holder);
    const canvas=document.createElement('canvas');overlay.append(holder,canvas);document.body.append(overlay);
-   const ctx=sizeCanvas(canvas,innerWidth,innerHeight,dpr());
+   overlay.style.clipPath='inset(0 0 0 '+Math.max(0,main.getBoundingClientRect().left)+'px)';
+   const renderer=window.portfolioParticleTunnel.create(canvas,source,destination);
    root.classList.add('particle-navigating');
-   active={overlay,target,top,hash,push,focus,jumped:false,frame:0};
-   const state=active,start=performance.now(),duration=1850;
+   active={overlay,renderer,target,top,hash,push,focus,jumped:false,frame:0};
+   const state=active,start=performance.now(),duration=2200;
    function frame(now){
     if(active!==state)return;
     const t=clamp((now-start)/duration);
@@ -127,7 +127,10 @@
      jump(top);if(push&&location.hash!==hash)history.pushState(null,'',hash);
      state.jumped=true;showViewport();snapshot(holder);
     }
-    const phase=t<.5?smooth(t*2):1-smooth((t-.5)*2);
+    const phase=t<.5?smooth((t-.025)/.31):1-smooth((t-.65)/.33);
+    const dark=[15,25,25],mix=(a,b,v)=>a.map((c,i)=>Math.round(c+(b[i]-c)*v));
+    const bg=t<.5?mix(sourceBg,dark,smooth(t/.38)):mix(dark,targetBg,smooth((t-.62)/.38));
+    overlay.style.backgroundColor='rgb('+bg.join(',')+')';
     if(phase<=.001){holder.style.filter='none';holder.style.opacity='1'}
     else if(!window.SVGFECompositeElement){holder.style.filter='none';holder.style.opacity=String(1-phase)}
     else if(phase>=.999){holder.style.filter='none';holder.style.opacity='0'}
@@ -135,16 +138,7 @@
      holder.style.opacity='1';holder.style.filter='url(#portfolio-dissolve)';
      alpha.setAttribute('intercept',String(-32*(.15+.7*phase)));
     }
-    ctx.clearRect(0,0,innerWidth,innerHeight);
-    for(const p of particles){
-     const u=clamp((t-p.delay)/(1-.16)),v=smooth(u),bend=Math.sin(Math.PI*v);
-     const x=p.a.x+(p.b.x-p.a.x)*v+p.drift*bend;
-     const y=p.a.y+(p.b.y-p.a.y)*v+p.arc*bend;
-     ctx.globalAlpha=Math.min(1,u*12,(1-u)*12);
-     ctx.fillStyle=u<.5?p.a.ink:p.b.ink;
-     ctx.fillRect(x,y,p.size,p.size);
-    }
-    ctx.globalAlpha=1;
+    renderer.draw(t);
     if(t>=1){finish();return}
     state.frame=requestAnimationFrame(frame);
    }
@@ -162,7 +156,7 @@
  });
  history.scrollRestoration='manual';
  addEventListener('popstate',()=>{
-  if(active){cancelAnimationFrame(active.frame);active.overlay.remove();active=null;pending=null;root.classList.remove('particle-navigating')}
+  if(active){cancelAnimationFrame(active.frame);active.renderer?.dispose();active.overlay.remove();active=null;pending=null;root.classList.remove('particle-navigating')}
   if(sectionFor(location.hash))navigate(location.hash||'#home',false,true);
  });
  addEventListener('wheel',e=>{if(active)e.preventDefault()},{passive:false});
